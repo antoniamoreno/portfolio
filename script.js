@@ -81,6 +81,8 @@ function initContactDialog() {
   const dialog = document.createElement('dialog');
   dialog.className = 'contact-dialog';
   dialog.setAttribute('aria-labelledby', 'contact-title');
+  dialog.setAttribute('tabindex', '-1');
+  dialog.style.outline = 'none';
   dialog.innerHTML = `
     <div class="contact-panel">
       <button type="button" class="contact-close" aria-label="Close">Close ×</button>
@@ -89,8 +91,8 @@ function initContactDialog() {
       <a class="contact-email" href="mailto:${EMAIL}">${EMAIL}</a>
       <div class="contact-actions">
         <button type="button" class="contact-btn contact-btn--primary" data-copy>Copy email</button>
-        <a class="contact-btn" href="mailto:${EMAIL}">Send email ↗</a>
-        <a class="contact-btn" href="https://www.linkedin.com/in/antonia-moreno-c" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="contact-btn" href="mailto:${EMAIL}">Send email<svg class="contact-arrow" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" style="margin-left:8px;flex:none"><path d="M2 9L9 2M3.5 2H9v5.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        <a class="contact-btn" href="https://www.linkedin.com/in/antonia-moreno-c" target="_blank" rel="noopener">LinkedIn<svg class="contact-arrow" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" style="margin-left:8px;flex:none"><path d="M2 9L9 2M3.5 2H9v5.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
       </div>
       <p class="contact-status" role="status" aria-live="polite"></p>
     </div>`;
@@ -105,6 +107,7 @@ function initContactDialog() {
     status.textContent = '';
     copyBtn.textContent = 'Copy email';
     dialog.showModal();
+    dialog.focus();   // start on the window itself, so no button looks pre-selected on the phone
   }));
 
   dialog.querySelector('.contact-close').addEventListener('click', () => dialog.close());
@@ -128,7 +131,7 @@ function initContactDialog() {
       copied = document.execCommand('copy');
       field.remove();
     }
-    copyBtn.textContent = copied ? 'Copied ✓' : 'Copy email';
+    copyBtn.textContent = copied ? 'Copied \u2713\uFE0E' : 'Copy email';
     status.textContent = copied ? 'Email copied to clipboard' : 'Select the email above to copy it';
     clearTimeout(resetTimer);
     resetTimer = setTimeout(() => { copyBtn.textContent = 'Copy email'; status.textContent = ''; }, 2500);
