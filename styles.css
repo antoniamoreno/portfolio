@@ -235,15 +235,6 @@ a.contact-link:not(.is-pending):hover { text-decoration: underline; text-underli
     align-items: end;
     background: var(--bg);
   }
-  /* soft fade above the bar so images don't end in a hard line */
-  .site-header::before {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 100%;
-    height: 24px;
-    background: linear-gradient(to bottom, transparent, var(--bg));
-    pointer-events: none;
-  }
   .monogram { display: none; }
   .main-nav ul { flex-direction: column; gap: 0; }
   .site-header .lang { display: flex; flex-direction: column; align-items: flex-end; gap: 0; }
@@ -265,14 +256,6 @@ a.contact-link:not(.is-pending):hover { text-decoration: underline; text-underli
     top: 0;
     z-index: 10;
     background: var(--bg);
-  }
-  .home .profile::after {           /* soft fade under the text */
-    content: "";
-    position: absolute;
-    left: 0; right: 0; top: 100%;
-    height: 20px;
-    background: linear-gradient(to top, transparent, var(--bg));
-    pointer-events: none;
   }
 
   /* Projects: one under the other, full width, each image with its own proportion */
