@@ -1,0 +1,24 @@
+/* =========================================================
+   Higea — phone order (desktop is not affected)
+   Each image is followed by its text:
+   phone + website video → Digital Experience
+   brand + portrait      → Brand Identity
+   product video         → Product Design
+   packaging             → Packaging & Information Design
+   ========================================================= */
+@media (max-width: 760px) {
+  .higea { margin-top: 48px; padding: 0 20px; display: flex; flex-direction: column; gap: 12px; }
+  .higea-row, .higea-col { display: contents; }
+  .higea .case-text { margin: 12px 0 0; }   /* text: 24px below its images */
+
+  .media--higea-phone                       { order: 1; }
+  .media--higea-web                         { order: 2; margin-top: 0; }
+  .higea-row--texts .case-text:first-child  { order: 3; }
+  .media--higea-brand                       { order: 4; margin-top: 28px; }   /* new group: 40px */
+  .media--higea-portrait                    { order: 5; }
+  .higea-row--texts .case-text:last-child   { order: 6; }
+  .media--higea-product                     { order: 7; margin-top: 28px; }
+  .higea-col--product .case-text            { order: 8; }
+  .media--higea-packaging                   { order: 9; margin-top: 28px; }
+  .higea-col--packaging .case-text          { order: 10; }
+}

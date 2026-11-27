@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antonia Moreno — Graphic & Digital Designer</title>
+  <meta name="description" content="Antonia Moreno is a freelance graphic and digital designer based in Santiago, Chile, working across brand identity, web design and editorial projects.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="home">
+  <a class="skip-link" href="#work">Skip to projects</a>
+
+  <!-- ============ HEADER (fixed) ============ -->
+  <header class="site-header">
+    <a class="monogram" href="index.html" aria-label="Antonia Moreno — home">AM</a>
+
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li><a class="nav-link is-active" href="index.html" aria-current="page">Work</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="playground.html">Playground</a></li>
+      </ul>
+    </nav>
+
+    <div class="lang">
+      <!-- Mobile only: contact sits in the bottom menu -->
+      <a class="nav-link mobile-only" href="mailto:anto.moreno.c@gmail.com" data-contact>Email</a>
+      <a class="nav-link mobile-only" href="https://www.linkedin.com/in/antonia-moreno-c" target="_blank" rel="noopener">Linkedin</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ============ PROFILE (sticky on desktop) ============ -->
+    <aside class="profile" aria-label="About Antonia">
+      <div class="profile-top">
+        <p class="profile-intro">
+          Antonia Moreno is a freelance graphic and digital designer based in Santiago, Chile.
+          She works across brand identity, web design and editorial projects.
+        </p>
+      </div>
+
+      <div class="profile-contact">
+        <p class="contact-label">Contact</p>
+        <ul>
+          <li><a class="contact-link" href="mailto:anto.moreno.c@gmail.com" data-contact>Email</a></li>
+          <li><a class="contact-link" href="https://www.linkedin.com/in/antonia-moreno-c" target="_blank" rel="noopener">Linkedin</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ============ WORK GALLERY ============ -->
+    <main id="work" class="work" aria-label="Selected work">
+      <h1 class="visually-hidden">Selected work</h1>
+
+      <!-- Left column -->
+      <div class="work-col work-col--left">
+        <article class="project project--earth-hour">
+          <a class="project-link" href="projects/earth-hour.html">
+            <figure class="cover cover--earth-hour">
+              <img src="assets/images/earth-hour.jpg" alt="Earth Hour Chile 2025 campaign poster in a metro station" width="1400" height="977" loading="eager">
+            </figure>
+            <h2 class="project-title">Earth Hour Chile 2025</h2>
+            <p class="project-meta">Campaign &amp; Visual Communication</p>
+          </a>
+        </article>
+
+        <article class="project project--domo">
+          <a class="project-link" href="projects/domo-conecta.html">
+            <figure class="cover cover--domo">
+              <!-- The Domo Conecta cover is a video in Figma -->
+              <video class="cover-video" autoplay muted loop playsinline preload="metadata"
+                     poster="assets/images/domo-conecta-poster.jpg"
+                     aria-label="Domo Conecta poster animation">
+                <source src="assets/videos/domo-conecta.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <h2 class="project-title">Domo Conecta — MIM</h2>
+            <p class="project-meta">Branding &amp; Visual Identity</p>
+          </a>
+        </article>
+      </div>
+
+      <!-- Right column -->
+      <div class="work-col work-col--right">
+        <article class="project project--antologia">
+          <a class="project-link" href="projects/antologia-coctel-moderno.html">
+            <figure class="cover cover--antologia">
+              <img src="assets/images/antologia-coctel-moderno.jpg" alt="Antología del Cóctel Moderno book cover held over a blue table" width="1400" height="1433" loading="eager">
+            </figure>
+            <h2 class="project-title">Antología del Cóctel Moderno</h2>
+            <p class="project-meta">Editorial Design</p>
+          </a>
+        </article>
+
+        <article class="project project--higea">
+          <a class="project-link" href="projects/higea.html">
+            <figure class="cover cover--higea">
+              <img src="assets/images/higea.jpg" alt="Higea website shown on a phone" width="1400" height="1049" loading="lazy">
+            </figure>
+            <h2 class="project-title">Higea</h2>
+            <p class="project-meta">Web Design &amp; Visual Identity</p>
+          </a>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <!-- GSAP + ScrollTrigger (loaded from the internet). If they don't load, the page still works without animations. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

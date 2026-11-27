@@ -1,0 +1,88 @@
+/* =========================================================
+   Playground — personal projects collage
+   Desktop: overlapping collage, positions taken from the Figma section "Playground"
+   (percentages of the collage box, so it scales with the window).
+   Mobile: one image after another, with its caption.
+   ========================================================= */
+.header-utils { display: flex; gap: 20px; }
+
+.playground {
+  padding: calc(var(--header-h) + 40px) var(--margin) 120px;
+}
+
+.pg-collage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4370 / 3059;
+}
+.pg-item {
+  position: absolute;
+  margin: 0;
+  background: #f2f1ef;            /* visible only while an image loads */
+  cursor: default;
+  transform: scale(1);
+  transition: transform .2s ease-in;
+}
+.pg-item img { width: 100%; height: 100%; object-fit: cover; }
+.pg-caption { display: none; }    /* desktop: details show in the fixed note */
+
+  .pg-item--poster    { left: 54.23%; top: 0.0%; width: 25.84%; aspect-ratio: 1129 / 1606; z-index: 1; }
+  .pg-item--bodoque   { left: 14.35%; top: 20.24%; width: 39.86%; aspect-ratio: 1742 / 1320; z-index: 2; }
+  .pg-item--couple    { left: 46.91%; top: 37.72%; width: 26.2%; aspect-ratio: 1145 / 1430; z-index: 3; }
+  .pg-item--city      { left: 0.0%; top: 5.0%; width: 32.2%; aspect-ratio: 1407 / 931; z-index: 4; }
+  .pg-item--volcano   { left: 73.11%; top: 51.03%; width: 24.07%; aspect-ratio: 1052 / 1499; z-index: 5; }
+  .pg-item--city-head { left: 83.04%; top: 16.54%; width: 16.96%; aspect-ratio: 741 / 1054; z-index: 6; }
+  .pg-item--dancer    { left: 24.0%; top: 63.35%; width: 22.91%; aspect-ratio: 1001 / 1121; z-index: 7; }
+
+/* Hover / keyboard focus: the image comes to the front and grows a little (same 1.01 as Work) */
+@media (hover: hover) and (pointer: fine) {
+  .pg-item:hover { z-index: 20; transform: scale(1.01); }
+}
+.pg-item:focus { outline: none; }
+.pg-item:focus-visible { z-index: 20; transform: scale(1.01); outline: 2px solid var(--text); outline-offset: 4px; }
+
+/* Fixed note, bottom left */
+.pg-note {
+  position: fixed;
+  left: var(--margin);
+  bottom: 20px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px; line-height: 18px;
+  color: #fff;
+  mix-blend-mode: difference;     /* stays readable on white and on top of images */
+  pointer-events: none;
+}
+.pg-note-title { font-weight: 500; }
+.pg-note-detail { font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-item { transition: none; }
+}
+
+/* ---------- Mobile: simple list ---------- */
+@media (max-width: 760px) {
+  .header-utils { gap: 16px; }
+  .playground { padding: 16px var(--margin) 64px; }
+  .pg-collage { aspect-ratio: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .pg-item {
+    position: static;
+    width: 100% !important;
+    aspect-ratio: auto !important;
+    background: none;
+    transform: none;
+  }
+  .pg-item img { height: auto; }
+  .pg-caption {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 13px; line-height: 18px; font-weight: 500;
+  }
+  .pg-year { font-weight: 400; color: var(--text-meta); }
+  .pg-note { display: none; }
+  /* reading order on the phone */
+  .pg-item--city { order: 1; } .pg-item--bodoque { order: 2; } .pg-item--poster { order: 3; }
+  .pg-item--couple { order: 4; } .pg-item--city-head { order: 5; } .pg-item--volcano { order: 6; } .pg-item--dancer { order: 7; }
+}

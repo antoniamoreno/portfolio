@@ -1,0 +1,332 @@
+/* =========================================================
+   Project pages (case studies)
+   Desktop follows the Figma frame "work - earth hour" (1440 px).
+   Uses the tokens, header and base styles from styles.css.
+   ========================================================= */
+
+:root {
+  --case-gap: 13px;          /* gap between the two image columns */
+  --row-gap: 17px;           /* vertical gap between images */
+  --phone-bg: #d5d3d4;       /* grey square behind the phone mockup */
+  --case-pager-gap: 120px;   /* same distance on every project: last image/text -> PREV / NEXT */
+  --case-end: 64px;          /* space under PREV / NEXT */
+}
+
+/* Header: Contact + EN on the right */
+.header-utils { display: flex; gap: 20px; }
+
+.case {
+  padding-top: var(--header-h);
+  padding-bottom: var(--case-end);   /* space under PREV / NEXT */
+}
+
+/* ---------- Intro ---------- */
+.case-intro {
+  display: grid;
+  grid-template-columns: 299fr 293fr 767fr;
+  column-gap: 17px;
+  padding: 117px 23px 0;
+  min-height: 254px;     /* 117 + tallest column in Figma (137), so the images start at the same height */
+  color: #000;
+}
+.case-title {
+  font-size: 32px; line-height: 1.1; font-weight: 700;
+}
+.case-subtitle,
+.case-description {
+  font-size: 15px; line-height: 1.1; font-weight: 400;
+}
+.case-facts { margin: 0; }
+.case-facts div + div { margin-top: 16.5px; }   /* one empty line, like in Figma */
+.case-facts dt { font-size: 15px; line-height: 1.1; font-weight: 400; }
+.case-facts dd { margin: 0; font-size: 13px; line-height: 1.1; font-weight: 400; color: var(--text-meta); }
+
+/* ---------- Media basics ---------- */
+.media { position: relative; overflow: hidden; background: #eeedeb; }
+.media img,
+.media video { width: 100%; height: 100%; object-fit: cover; }
+/* Videos: same colour as their box behind them, 1px larger and on their own layer,
+   so no thin black line flickers at the edges */
+.media video {
+  background: inherit;
+  width: calc(100% + 2px);
+  max-width: none;
+  height: calc(100% + 2px);
+  margin: -1px;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* ---------- Rows ---------- */
+.case-row {
+  display: grid;
+  grid-template-columns: 567fr 812fr;   /* proportions from Figma */
+  column-gap: var(--case-gap);
+  align-items: start;
+  padding: 0 24px;
+}
+.case-row--1 { margin-top: 87px; }
+.case-row--2 { margin-top: var(--row-gap); }
+.case-col { display: flex; flex-direction: column; gap: var(--row-gap); }
+
+/* Phone mockup: grey square, the phone image sits centred and can overflow it slightly */
+.media--phone { aspect-ratio: 1 / 1; background: var(--phone-bg); overflow: visible; }
+.media--phone img {
+  position: absolute;
+  left: 24.5%;           /* 139 / 567 */
+  top: -5.64%;           /* -32 / 567 */
+  width: 50.26%;         /* 285 / 567 */
+  height: auto;
+  aspect-ratio: 285 / 631;
+  object-fit: contain;
+}
+.media--metro     { aspect-ratio: 812 / 567; }
+.media--countdown { aspect-ratio: 567 / 319; }
+.media--stage     { aspect-ratio: 809 / 455; width: 99.6%; background: #000; }
+.media--signature { aspect-ratio: 606 / 136; width: 74.6%; }   /* 606 / 812 */
+
+.case-text { color: #000; }
+.case-text-title {
+  font-size: 15px; line-height: 20px; font-weight: 700;
+}
+.case-text p,
+.case-caption p {
+  margin-top: 6px;
+  max-width: 444px;
+  font-size: 13px; line-height: 20px; font-weight: 400;
+  color: var(--text-meta);
+}
+
+/* Full-width outdoor image */
+.case-row--wide { display: block; margin-top: 19px; }
+.media--outdoor { aspect-ratio: 1393 / 640; }
+
+/* ---------- Concert: full-bleed black band ---------- */
+.case-concert { margin-top: var(--row-gap); }
+.concert-band {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 49px;
+  min-height: 580px;
+  padding: 72px 24px 78px;
+  background: #000;
+}
+.concert-band img {
+  width: 344px;
+  max-width: 30%;
+  height: auto;
+  aspect-ratio: 344 / 430;
+  object-fit: cover;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+.case-caption { padding: 18px 25px 0; color: #000; }
+
+/* ---------- Next project ---------- */
+.case-next {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--case-pager-gap) 24px 0;
+}
+.next-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-decoration: none;
+  color: #000;
+}
+.next-label {
+  font-size: 32px; line-height: 1.1; font-weight: 700;
+  text-transform: uppercase;
+}
+.next-name {
+  margin-top: 6px;
+  font-size: 15px; line-height: 1.1; font-weight: 500;
+  color: var(--text-meta);
+}
+a.next-link:not(.is-pending):hover .next-label { text-decoration: underline; text-underline-offset: 4px; }
+.next-link:focus-visible { outline: 2px solid var(--text); outline-offset: 6px; }
+
+/* ---------- Title variant (Domo Conecta uses Medium in Figma) ---------- */
+.case-title--medium { font-weight: 500; }
+.case-description p + p { margin-top: 0; }
+
+/* ---------- Gallery stack (Domo Conecta) ---------- */
+.case-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 0 24px;
+}
+.case-stack--domo { margin-top: 86px; }
+.domo-row { display: grid; align-items: start; }
+.domo-row--a { grid-template-columns: 605fr 773fr; column-gap: 15px; }
+.domo-row--b { grid-template-columns: 453fr 456fr 455fr; column-gap: 15px; }
+.domo-row--d { grid-template-columns: 572fr 805fr; column-gap: 17px; }
+
+.media--poster-video { aspect-ratio: 605 / 562; background: var(--cover-light); }
+.media--lightbox     { aspect-ratio: 773 / 562; }
+.media--logo { aspect-ratio: 453 / 504; background: #000; }   /* the exported image includes the black box */
+.media--lanyard      { aspect-ratio: 456 / 504; }
+.media--tote         { aspect-ratio: 455 / 504; }
+.media--flyer        { aspect-ratio: 1392 / 537; }
+.media--laptop       { aspect-ratio: 572 / 409; }
+.media--metro-domo   { aspect-ratio: 805 / 537; }
+
+/* ---------- Previous / next ---------- */
+.case-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--case-pager-gap) 24px 0;
+}
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #000;
+}
+.pager-link--next { align-items: flex-end; margin-left: auto; }
+a.pager-link:not(.is-pending):hover .next-label { text-decoration: underline; text-underline-offset: 4px; }
+.pager-link:focus-visible { outline: 2px solid var(--text); outline-offset: 6px; }
+
+/* ---------- Antología ---------- */
+.case-description--spaced p + p { margin-top: 16.5px; }   /* one empty line between paragraphs */
+.case-stack--antologia { margin-top: 87px; }
+.anto-row { display: grid; align-items: start; column-gap: 17px; }
+.anto-row--a { grid-template-columns: 609fr 767fr; }
+.anto-row--b { grid-template-columns: repeat(3, 1fr); }
+.media--anto-cover  { aspect-ratio: 609 / 564; }
+.media--anto-spread {
+  aspect-ratio: 767 / 564;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+}
+.media--anto-spread img { width: 67.5%; height: auto; object-fit: contain; }   /* 518 / 767 */
+.media--anto-tall   { aspect-ratio: 453 / 565; }
+
+/* ---------- Higea (free composition, proportions from Figma) ---------- */
+.higea { margin-top: 86px; padding: 0 24px; }
+.higea-row { display: grid; align-items: start; }
+.higea-row--1,
+.higea-row--texts { grid-template-columns: 766fr 611fr; column-gap: 16px; }
+.higea-row--texts { margin-top: 50px; }
+.higea .case-text p { max-width: 559px; }
+.higea .case-text-gap { margin-top: 20px; }
+.media--higea-phone { aspect-ratio: 766 / 574; }
+.media--higea-brand { aspect-ratio: 611 / 574; background: #dceaf7; }
+
+/* row 3: website video (with shadow) + portrait, placed like in Figma */
+.higea-row--3 { grid-template-columns: 63fr 574fr 180fr 444fr 132fr; margin-top: 83px; }
+.media--higea-web      { grid-column: 2; margin-top: 4px; aspect-ratio: 574 / 358; box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); }
+.media--higea-portrait { grid-column: 4; aspect-ratio: 444 / 415; }
+
+/* row 4: product video + packaging, each with its text below */
+.higea-row--4 { grid-template-columns: 63fr 542fr 117fr 619fr 52fr; margin-top: 49px; }
+.higea-col { display: flex; flex-direction: column; gap: 50px; }
+.higea-col--product   { grid-column: 2; }
+.higea-col--packaging { grid-column: 4; margin-top: 52px; }
+.media--higea-product   { aspect-ratio: 542 / 678; background: #dceaf7; }
+.media--higea-packaging { aspect-ratio: 619 / 490; background: #dce9f6; }
+
+.pager-link--soon { cursor: default; }
+
+/* ---------- End of project: PREV · "Let's work together" · NEXT ---------- */
+.case-next,
+.case-pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  column-gap: 24px;
+}
+.pager-link--prev { grid-column: 1; justify-self: start; }
+.pager-contact    { grid-column: 2; }
+.next-link,
+.pager-link--next { grid-column: 3; justify-self: end; }
+
+.pager-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  text-decoration: none;
+  color: #000;
+}
+.pager-contact-label {
+  font-size: 13px; line-height: 1.1; font-weight: 400;
+  color: var(--text-meta);
+}
+.pager-contact-link {
+  font-size: 15px; line-height: 1.1; font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.pager-contact:hover .pager-contact-link { text-decoration-thickness: 2px; }
+.pager-contact:focus-visible { outline: 2px solid var(--text); outline-offset: 6px; }
+
+/* ---------- Medium screens ---------- */
+@media (max-width: 1100px) {
+  .case-intro { grid-template-columns: 1fr 1fr; row-gap: 32px; padding-top: 80px; }
+  .case-description { grid-column: 1 / -1; max-width: 767px; }
+}
+
+/* ---------- Mobile: one column ---------- */
+@media (max-width: 760px) {
+  .header-utils { gap: 16px; }
+  .case { padding-bottom: 40px; }
+
+  .case-intro {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 40px 20px 0;
+  }
+  .case-title { font-size: 28px; }
+
+  .case-row { display: flex; flex-direction: column; gap: 12px; padding: 0 20px; }
+  .case-row--1 { margin-top: 48px; }
+  .case-row--2,
+  .case-row--wide { margin-top: 12px; }
+  .case-col { gap: 12px; width: 100%; }
+  .media--phone, .media--metro, .media--countdown,
+  .media--stage, .media--signature, .media--outdoor { width: 100%; }
+  .case-text { margin: 12px 0; }
+
+  .case-concert { margin-top: 12px; }
+  .concert-band {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    min-height: 0;
+    padding: 40px 20px;
+  }
+  .concert-band img { width: 75%; max-width: 344px; }
+  .case-caption { padding: 14px 20px 0; }
+
+  .case-next { padding: 48px 20px 0; }
+  .case-stack { gap: 12px; padding: 0 20px; }
+  .case-stack--domo { margin-top: 48px; }
+  .case-stack--antologia { margin-top: 48px; }
+  .higea { margin-top: 48px; padding: 0 20px; }
+  .higea-row--1, .higea-row--texts, .higea-row--3, .higea-row--4 { grid-template-columns: 1fr; row-gap: 12px; }
+  .higea-row--texts { margin-top: 12px; row-gap: 24px; }
+  .higea-row--3, .higea-row--4 { margin-top: 40px; }
+  .media--higea-web, .media--higea-portrait,
+  .higea-col--product, .higea-col--packaging { grid-column: 1; margin-top: 0; }
+  .higea-col { gap: 16px; }
+  .higea .case-text { margin: 0; }   /* keep the same distance to PREV / NEXT as the other projects */
+  .higea-col--packaging { margin-top: 28px; }
+  .anto-row--a, .anto-row--b { grid-template-columns: 1fr; row-gap: 12px; }
+  .domo-row--a, .domo-row--b, .domo-row--d { grid-template-columns: 1fr; row-gap: 12px; }
+  .case-pager { padding: 48px 20px 0; }
+  .case-next, .case-pager { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  .pager-contact { grid-column: 1 / -1; grid-row: 1; align-items: flex-start; text-align: left; min-height: 44px; }
+  .pager-link--prev { grid-row: 2; }
+  .next-link, .pager-link--next { grid-column: 2; grid-row: 2; }
+  .pager-link { min-height: 44px; }
+  .next-label { font-size: 28px; }
+  .next-link { min-height: 44px; }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playground — Antonia Moreno</title>
+  <meta name="description" content="Playground: personal illustrations and prints by Antonia Moreno, 2024–2025.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="playground.css">
+</head>
+<body class="playground-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- ============ HEADER (same as the other pages) ============ -->
+  <header class="site-header">
+    <a class="monogram" href="index.html" aria-label="Antonia Moreno — home">AM</a>
+
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li><a class="nav-link" href="index.html">Work</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link is-active" href="playground.html" aria-current="page">Playground</a></li>
+      </ul>
+    </nav>
+
+    <div class="lang header-utils">
+      <a class="nav-link" href="mailto:anto.moreno.c@gmail.com" data-contact>Contact</a>
+    </div>
+  </header>
+
+  <main id="content" class="playground">
+    <h1 class="visually-hidden">Playground — personal projects</h1>
+
+    <!-- Collage: positions come from the Figma section "Playground" -->
+    <div class="pg-collage">
+        <figure class="pg-item pg-item--poster" tabindex="0" data-caption="Woodcut print — 2025">
+          <img src="assets/images/playground/poster.jpg" alt="Red poster: “La ciudad no cabe en el cuerpo del habitante”, blue skyscrapers" loading="lazy">
+          <figcaption class="pg-caption"><span>Woodcut print</span> <span class="pg-year">2025</span></figcaption>
+        </figure>
+        <figure class="pg-item pg-item--bodoque" tabindex="0" data-caption="Illustration — 2024">
+          <img src="assets/images/playground/bodoque.jpg" alt="Red rabbit puppet with sunglasses in front of pink striped curtains" loading="lazy">
+          <figcaption class="pg-caption"><span>Illustration</span> <span class="pg-year">2024</span></figcaption>
+        </figure>
+        <figure class="pg-item pg-item--couple" tabindex="0" data-caption="Illustration — 2024">
+          <img src="assets/images/playground/couple.jpg" alt="Black and white illustration of two people embracing above wavy lines" loading="lazy">
+          <figcaption class="pg-caption"><span>Illustration</span> <span class="pg-year">2024</span></figcaption>
+        </figure>
+        <figure class="pg-item pg-item--city" tabindex="0" data-caption="Illustration — 2025">
+          <img src="assets/images/playground/city.jpg" alt="Pencil sketch of old city buildings seen from below" loading="lazy">
+          <figcaption class="pg-caption"><span>Illustration</span> <span class="pg-year">2025</span></figcaption>
+        </figure>
+        <figure class="pg-item pg-item--volcano" tabindex="0" data-caption="Illustration — 2025">
+          <img src="assets/images/playground/volcano.jpg" alt="A volcano erupting skyscrapers, with the words “La ciudad no cabe en el cuerpo del habitante”" loading="lazy">
+          <figcaption class="pg-caption"><span>Illustration</span> <span class="pg-year">2025</span></figcaption>
+        </figure>
+        <figure class="pg-item pg-item--city-head" tabindex="0" data-caption="Illustration — 2025">
+          <img src="assets/images/playground/city-head.jpg" alt="Line drawing of a figure whose head is a group of skyscrapers" loading="lazy">
+          <figcaption class="pg-caption"><span>Illustration</span> <span class="pg-year">2025</span></figcaption>
+        </figure>
+        <figure class="pg-item pg-item--dancer" tabindex="0" data-caption="Illustration — 2025">
+          <img src="assets/images/playground/dancer.jpg" alt="Ink drawing of a dancer with a wide skirt and a flag" loading="lazy">
+          <figcaption class="pg-caption"><span>Illustration</span> <span class="pg-year">2025</span></figcaption>
+        </figure>
+    </div>
+
+    <!-- Fixed note, bottom left (like the reference). Shows the details of the image under the cursor. -->
+    <p class="pg-note" aria-hidden="true">
+      <span class="pg-note-title">Personal projects</span>
+      <span class="pg-note-detail" data-default="Illustration &amp; print, 2024–2025">Illustration &amp; print, 2024–2025</span>
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

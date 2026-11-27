@@ -1,0 +1,182 @@
+/* =========================================================
+   About — dark editorial sheet
+   Left column follows the Figma frame "about".
+   Right column: CV as an editorial sheet on the same grid as the case pages.
+   ========================================================= */
+.about-page {
+  --bg: #000000;
+  --text: #f5f5f3;            /* Figma "primary" */
+  --text-muted: #a3a19f;      /* Figma "secondary" */
+  --text-meta: rgba(245, 245, 243, 0.6);
+  --title: #f5f5f3;
+  --rule: rgba(245, 245, 243, 0.2);
+  color-scheme: dark;
+}
+.about-page :focus-visible { outline-color: var(--text); }
+.about-page .skip-link { background: var(--text); color: var(--bg); }
+
+.header-utils { display: flex; gap: 20px; }
+
+/* ---------- Left column ---------- */
+.about-profile { padding-top: 16px; }
+.about-portrait {
+  width: 187px;
+  aspect-ratio: 1;
+  background: #1a1a1a;          /* shows if the photo is missing */
+  overflow: hidden;
+}
+.about-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.about-name {
+  margin-top: 22px;
+  font-size: 20px; line-height: 28px; font-weight: 700;
+}
+.about-role { font-size: 14px; line-height: 19px; font-weight: 400; }
+.about-small-label {
+  margin-top: 36px;
+  font-size: 13px; line-height: 18px; font-weight: 400;
+  color: var(--text-muted);
+}
+.about-services li { font-size: 13px; line-height: 18px; font-weight: 500; }
+.about-cv {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 13px; line-height: 20px; font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.about-cv:hover { text-decoration-thickness: 2px; }
+.about-contact { margin-top: 24px; }
+.about-location {
+  font-size: 12px; line-height: 17px; font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* ---------- Editorial sheet ---------- */
+.about {
+  padding: 16px 24px 120px 0;
+}
+.about-section {
+  display: grid;
+  grid-template-columns: 299fr 1060fr;   /* label | content (same left edge as case pages) */
+  column-gap: 24px;
+  padding: 28px 0 56px;
+  border-top: 1px solid var(--rule);
+}
+.about-lead {
+  padding: 0 0 72px;
+  border-top: 0;
+}
+.about-statement { grid-column: 1 / -1; }
+.about-statement {
+  max-width: 980px;
+  font-size: 32px; line-height: 1.15; font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.about-statement-sub {
+  grid-column: 2;
+  max-width: 640px;
+  box-sizing: content-box;
+  margin-top: 28px;
+  padding-left: calc(27.64% + 17.4px);   /* lines up with the description column of the entries */
+  font-size: 15px; line-height: 1.4; font-weight: 400;
+  color: var(--text-muted);
+}
+
+.about-label {
+  font-size: 13px; line-height: 18px; font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.about-num {
+  display: inline-block;
+  min-width: 32px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Entries (experience / education) */
+.entry {
+  display: grid;
+  grid-template-columns: 293fr 767fr;    /* = facts | description on case pages */
+  column-gap: 24px;
+}
+.entry + .entry {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+.entry-title { margin: 0; font-size: 15px; line-height: 20px; font-weight: 700; }
+.entry-place { margin-top: 4px; font-size: 13px; line-height: 18px; font-weight: 500; }
+.entry-date  { margin-top: 2px; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--text-muted); }
+.entry-body li {
+  max-width: 640px;
+  font-size: 15px; line-height: 1.4; font-weight: 400;
+}
+.entry-body li + li { margin-top: 10px; }
+
+/* Skills / Software / Languages */
+.about-lists {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  column-gap: 24px;
+}
+.about-list-title {
+  margin: 0 0 12px;
+  font-size: 13px; line-height: 18px; font-weight: 400;
+  color: var(--text-muted);
+}
+.about-list-items li { font-size: 15px; line-height: 22px; font-weight: 500; }
+.about-list-items--2col { columns: 2; column-gap: 24px; }
+
+/* Closing CTA */
+.about-end { padding-bottom: 0; }
+.about-cta {
+  grid-column: 2;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-self: start;
+  text-decoration: none;
+}
+.about-cta-label { font-size: 13px; line-height: 18px; font-weight: 400; color: var(--text-muted); }
+.about-cta-link {
+  font-size: 32px; line-height: 1.1; font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.about-cta:hover .about-cta-link { text-decoration-thickness: 3px; }
+
+/* Contact window on a black page: thin outline so it doesn't merge with the background */
+.about-page .contact-panel { box-shadow: 0 0 0 1px var(--rule); }
+.about-page .contact-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+
+/* ---------- Medium screens ---------- */
+@media (max-width: 1100px) {
+  .about-section { grid-template-columns: 1fr; row-gap: 24px; }
+  .about-cta, .about-statement-sub { grid-column: 1; }
+  .about-statement-sub { padding-left: 0; }
+  .about-statement { font-size: 28px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .header-utils { gap: 16px; }
+  .about-profile {             /* keep the profile as one block on the phone */
+    display: flex; position: static; height: auto; overflow: visible;
+    padding: 24px var(--margin) 40px; gap: 28px;
+  }
+  .about-portrait { width: 140px; }
+  .about-contact { padding: 0; }
+  .about-location { margin-top: 8px; }
+
+  .about { padding: 8px var(--margin) 64px; }
+  .about-lead { padding-bottom: 48px; }
+  .about-statement { font-size: 24px; line-height: 1.2; }
+  .about-statement-sub { font-size: 15px; margin-top: 0; }
+  .about-section { padding: 24px 0 40px; row-gap: 20px; }
+  .entry { grid-template-columns: 1fr; row-gap: 12px; }
+  .about-lists { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .about-lists .about-list:first-child { grid-column: 1 / -1; }
+  .about-cta-link { font-size: 26px; }
+}
