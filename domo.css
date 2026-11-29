@@ -1,0 +1,13 @@
+/* Domo Conecta — text row explaining the identity system (same look as the Higea texts) */
+.domo-row--texts {
+  grid-template-columns: 453fr 456fr 455fr;
+  column-gap: 15px;
+  margin: 50px 0 38px;
+}
+.domo-row--texts .case-text { margin: 0; }
+.domo-row--texts .case-text p { max-width: 520px; }
+.domo-row--texts .case-text p + p { margin-top: 12px; }
+
+@media (max-width: 760px) {
+  .domo-row--texts { grid-template-columns: 1fr; row-gap: 24px; margin: 28px 0 28px; }
+}
